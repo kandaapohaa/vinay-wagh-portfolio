@@ -294,21 +294,22 @@ h1 .outline{-webkit-text-stroke:1.5px var(--tx);color:transparent}
 }
 .section-label .line{width:20px;height:1px;background:var(--ac)}
 h2{font-family:'Syne',sans-serif;font-weight:800}
-.h-scroll-bar{margin-top:24px;height:2px;background:#1a1a1a;position:relative}
-.h-scroll-bar .fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .08s linear;width:5%}
 
 .scroll-track{
-  display:flex;gap:36px;padding:0 40px;overflow-x:auto;
-  scroll-snap-type:x proximity;scrollbar-width:none;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));
+  gap:32px;padding:0 40px;
 }
-.scroll-track::-webkit-scrollbar{display:none}
+.scroll-track .proj-card{width:100%!important}
+.scroll-track .proj-card:nth-child(even){margin-top:60px}
 
 .proj-card{
-  flex-shrink:0;width:clamp(320px,40vw,480px);
-  cursor:pointer;position:relative;scroll-snap-align:start;
+  cursor:pointer;position:relative;
 }
+.proj-card:nth-child(3n+1) .proj-img{aspect-ratio:3/4}
+.proj-card:nth-child(3n+2) .proj-img{aspect-ratio:4/5}
+.proj-card:nth-child(3n+3) .proj-img{aspect-ratio:1/1}
 .proj-img{
-  aspect-ratio:3/4;background:var(--bg2);position:relative;
+  background:var(--bg2);position:relative;
   overflow:hidden;border:1px solid #1c1c1c;transition:border-color .5s;
 }
 .proj-card:hover .proj-img{border-color:var(--card-accent)}
@@ -355,8 +356,8 @@ h2{font-family:'Syne',sans-serif;font-weight:800}
 
 /* end CTA */
 .end-cta{
-  flex-shrink:0;width:clamp(250px,28vw,350px);
   display:flex;align-items:center;justify-content:center;
+  min-height:300px;
 }
 .end-cta .icon{
   width:60px;height:60px;border:1px solid rgba(224,122,95,.2);
@@ -505,11 +506,12 @@ footer .socials a:hover{color:var(--ac)}
 @media(max-width:768px){
   .nav-links,.cursor-glow,.trail-dot,#side-nav{display:none!important}
   #hamburger{display:flex}
-  .proj-card{width:85vw!important}
+  .proj-card{width:100%!important;margin-top:0!important}
+  .scroll-track{grid-template-columns:1fr;padding:0 24px}
+  .scroll-track .proj-card:nth-child(even){margin-top:0}
   #nav{padding:18px 24px}
   #hero{padding:120px 24px 80px}
   #projects .header{padding:0 24px}
-  .scroll-track{padding:0 24px}
   #philosophy{padding:60px 24px}
   #about{padding:80px 24px}
   #contact{padding:80px 24px}
@@ -594,10 +596,9 @@ footer .socials a:hover{color:var(--ac)}
     </div>
 
     <h1>
-      <span id="split-line1" data-text="I design" data-delay="0.5"></span><br>
-      <span id="split-line2" data-text="spaces" data-delay="0.8" data-class="accent"></span>
-      <span id="split-line3" data-text=" that" data-delay="1.0"></span><br>
-      <span id="split-line4" data-text="speak" data-delay="1.2" data-class="outline"></span>
+      <div style="display:block"><span id="split-line1" data-text="I design" data-delay="0.5"></span></div>
+      <div style="display:block"><span id="split-line2" data-text="spaces" data-delay="0.8" data-class="accent"></span><span id="split-line3" data-text=" that" data-delay="1.0"></span></div>
+      <div style="display:block"><span id="split-line4" data-text="speak" data-delay="1.2" data-class="outline"></span></div>
     </h1>
 
     <div class="hero-desc reveal" data-delay="1.5">
@@ -630,9 +631,8 @@ footer .socials a:hover{color:var(--ac)}
           <div class="section-label"><span class="line"></span>Selected work</div>
           <h2 style="font-size:clamp(36px,6vw,64px)">Projects</h2>
         </div>
-        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mu);letter-spacing:1px">6 projects · Scroll →</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mu);letter-spacing:1px">6 projects</div>
       </div>
-      <div class="h-scroll-bar"><div class="fill" id="h-scroll-fill"></div></div>
     </div>
   </div>
   <div class="scroll-track" id="scroll-track"></div>
@@ -1050,21 +1050,7 @@ scrollTrack.innerHTML+=`
   </div>
 `;
 
-// horizontal scroll progress
-const st=document.getElementById('scroll-track');
-st.addEventListener('scroll',()=>{
-  const max=st.scrollWidth-st.clientWidth;
-  const p=max>0?st.scrollLeft/max:0;
-  document.getElementById('h-scroll-fill').style.width=Math.max(5,p*100)+'%';
-},{passive:true});
-
-// horizontal scroll with mousewheel
-st.addEventListener('wheel',(e)=>{
-  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
-    e.preventDefault();
-    st.scrollLeft+=e.deltaY*1.8;
-  }
-},{passive:false});
+// projects grid - no horizontal scroll needed
 
 /* ═══════════════════════════════════════
    TAGS
